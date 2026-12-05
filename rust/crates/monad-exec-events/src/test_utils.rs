@@ -38,3 +38,22 @@ pub fn upgrade_legacy_snapshot(bytes: &[u8]) -> Vec<u8> {
     header[8..].copy_from_slice(ExecEventDecoder::ring_schema_hash());
     zstd::stream::encode_all(Cursor::new(header).chain(decoder), 1).unwrap()
 }
+
+/// Historical Ethereum mainnet events and their expected RPC representations.
+pub mod mainnet_30b_15m {
+    pub fn snapshot() -> Vec<u8> {
+        super::upgrade_legacy_snapshot(include_bytes!(
+            "../test/data/exec-events-emn-30b-15m/snapshot.zst"
+        ))
+    }
+
+    pub const MONAD_HEADER: &str =
+        include_str!("../test/data/exec-events-emn-30b-15m/0.monad-header.json");
+    pub const HEADER: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.header.json");
+    pub const TX: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.tx.0.json");
+    pub const RECEIPT: &str =
+        include_str!("../test/data/exec-events-emn-30b-15m/0.tx-receipt.0.json");
+    pub const MONAD_LOG: &str =
+        include_str!("../test/data/exec-events-emn-30b-15m/0.monad-log.0.json");
+    pub const LOG: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.log.0.json");
+}
