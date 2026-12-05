@@ -41,19 +41,26 @@ pub fn upgrade_legacy_snapshot(bytes: &[u8]) -> Vec<u8> {
 
 /// Historical Ethereum mainnet events and their expected RPC representations.
 pub mod mainnet_30b_15m {
+    /// The compressed snapshot with the current event schema fingerprint.
     pub fn snapshot() -> Vec<u8> {
         super::upgrade_legacy_snapshot(include_bytes!(
             "../test/data/exec-events-emn-30b-15m/snapshot.zst"
         ))
     }
 
+    /// The first block header in the Monad subscription format.
     pub const MONAD_HEADER: &str =
         include_str!("../test/data/exec-events-emn-30b-15m/0.monad-header.json");
+    /// The first block header in the Ethereum subscription format.
     pub const HEADER: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.header.json");
+    /// The first transaction as returned by the RPC.
     pub const TX: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.tx.0.json");
+    /// The receipt for the first transaction.
     pub const RECEIPT: &str =
         include_str!("../test/data/exec-events-emn-30b-15m/0.tx-receipt.0.json");
+    /// The first log with Monad event metadata.
     pub const MONAD_LOG: &str =
         include_str!("../test/data/exec-events-emn-30b-15m/0.monad-log.0.json");
+    /// The first log in the Ethereum subscription format.
     pub const LOG: &str = include_str!("../test/data/exec-events-emn-30b-15m/0.log.0.json");
 }
